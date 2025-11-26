@@ -9,7 +9,7 @@ const FilterBar = ({ currentFilter, onFilterChange }) => {
   ];
 
   return (
-    <div className="filter-bar">
+    <div className="filter-bar" role="group" aria-label="todo-filters">
       {filters.map(filter => (
         <button
           key={filter.id}
@@ -23,5 +23,5 @@ const FilterBar = ({ currentFilter, onFilterChange }) => {
   );
 };
 
-export default FilterBar;
+export default React.memo(FilterBar);
 

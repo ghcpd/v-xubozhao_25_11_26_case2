@@ -29,6 +29,15 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
     }
   };
 
+  const formatDate = (iso) => {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString();
+    } catch (e) {
+      return '';
+    }
+  };
+
   return (
     <div className={`todo-item ${todo.completed ? 'completed' : ''}`}>
       <input
@@ -43,18 +52,28 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
           type="text"
           value={editText}
           onChange={(e) => setEditText(e.target.value)}
-          onBlur={handleSave}
+          onBlur={() => {
+            if (editText.trim()) {
+              handleSave();
+            } else {
+              handleCancel();
+            }
+          }}
           onKeyDown={handleKeyPress}
           className="todo-edit-input"
           autoFocus
         />
       ) : (
-        <span
-          className="todo-text"
+        <div
+          className="todo-text-wrapper"
           onDoubleClick={handleEdit}
         >
-          {todo.text}
-        </span>
+          <span className="todo-text">{todo.text}</span>
+          <div className="todo-meta">
+            <span className={`priority-badge ${todo.priority || 'medium'}`}>{(todo.priority || 'medium').toUpperCase()}</span>
+            <span className="todo-created">{formatDate(todo.createdAt)}</span>
+          </div>
+        </div>
       )}
       
       <div className="todo-actions">
@@ -81,5 +100,17 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
   );
 };
 
-export default TodoItem;
+const areEqual = (prevProps, nextProps) => {
+  const a = prevProps.todo;
+  const b = nextProps.todo;
+  return (
+    a.id === b.id &&
+    a.text === b.text &&
+    a.completed === b.completed &&
+    a.priority === b.priority &&
+    a.createdAt === b.createdAt
+  );
+};
+
+export default React.memo(TodoItem, areEqual);
 

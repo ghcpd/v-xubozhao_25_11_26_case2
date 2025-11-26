@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import './App.css';
 import TodoList from './components/TodoList';
 import AddTodoForm from './components/AddTodoForm';
@@ -20,50 +20,48 @@ function App() {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (text) => {
+  const inputRef = useRef(null);
+  const addTodo = useCallback((text, priority = 'medium') => {
     if (text.trim()) {
       const newTodo = {
         id: Date.now(),
         text: text.trim(),
         completed: false,
         createdAt: new Date().toISOString(),
-        priority: 'medium'
+        priority
       };
-      setTodos([...todos, newTodo]);
+      setTodos(prev => [...prev, newTodo]);
+      if (inputRef.current) inputRef.current.focus();
     }
-  };
+  }, []);
 
-  const toggleTodo = (id) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, completed: !todo.completed } : todo
-    ));
-  };
+  const toggleTodo = useCallback((id) => {
+    setTodos(prev => prev.map(todo => (todo.id === id ? { ...todo, completed: !todo.completed } : todo)));
+  }, []);
 
-  const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
+  const deleteTodo = useCallback((id) => {
+    setTodos(prev => prev.filter(todo => todo.id !== id));
+  }, []);
 
-  const updateTodoText = (id, newText) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, text: newText } : todo
-    ));
-  };
+  const updateTodoText = useCallback((id, newText) => {
+    setTodos(prev => prev.map(todo => (todo.id === id ? { ...todo, text: newText } : todo)));
+  }, []);
 
-  const clearCompleted = () => {
-    setTodos(todos.filter(todo => !todo.completed));
-  };
+  const clearCompleted = useCallback(() => {
+    setTodos(prev => prev.filter(todo => !todo.completed));
+  }, []);
 
-  const filteredTodos = todos.filter(todo => {
+  const filteredTodos = useMemo(() => todos.filter(todo => {
     if (filter === 'active') return !todo.completed;
     if (filter === 'completed') return todo.completed;
     return true;
-  });
+  }), [todos, filter]);
 
-  const stats = {
+  const stats = useMemo(() => ({
     total: todos.length,
     active: todos.filter(t => !t.completed).length,
     completed: todos.filter(t => t.completed).length
-  };
+  }), [todos]);
 
   return (
     <div className="app">
@@ -75,7 +73,7 @@ function App() {
       <div className="app-container">
         <StatsPanel stats={stats} />
         
-        <AddTodoForm onAdd={addTodo} />
+        <AddTodoForm onAdd={addTodo} inputRef={inputRef} />
         
         <FilterBar 
           currentFilter={filter} 

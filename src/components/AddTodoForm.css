@@ -32,3 +32,28 @@
   background-color: #5568d3;
 }
 
+.add-todo-priority {
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  background: white;
+}
+
+@media (max-width: 600px) {
+  .add-todo-form { flex-direction: column; gap: 8px; }
+  .add-todo-input, .add-todo-priority, .add-todo-button { width: 100%; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+

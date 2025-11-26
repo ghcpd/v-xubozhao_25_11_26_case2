@@ -26,5 +26,5 @@ const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
   );
 };
 
-export default TodoList;
+export default React.memo(TodoList);
 
