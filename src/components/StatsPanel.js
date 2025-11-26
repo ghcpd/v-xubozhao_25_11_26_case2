@@ -20,5 +20,5 @@ const StatsPanel = ({ stats }) => {
   );
 };
 
-export default StatsPanel;
+export default React.memo(StatsPanel);
 

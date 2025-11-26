@@ -45,3 +45,12 @@
   background-color: #ee5a5a;
 }
 
+@media (max-width: 600px) {
+  .app-header h1 { font-size: 28px; }
+  .app-header p { font-size: 14px; }
+  .app-container { padding: 16px; }
+  .add-todo-input { padding: 10px; }
+  .add-todo-button { padding: 10px 14px; }
+  .todo-item { padding: 10px; }
+}
+

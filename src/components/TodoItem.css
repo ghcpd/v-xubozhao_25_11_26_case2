@@ -24,6 +24,15 @@
   font-size: 16px;
   color: #333;
   cursor: pointer;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.todo-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
 }
 
 .todo-item.completed .todo-text {
@@ -39,6 +48,26 @@
   border-radius: 4px;
   outline: none;
 }
+
+.todo-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.priority-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+}
+.priority-badge.low { background: #2ecc71; }
+.priority-badge.medium { background: #f1c40f; color: #333; }
+.priority-badge.high { background: #e74c3c; }
+.todo-created { color: #999; }
 
 .todo-actions {
   display: flex;
@@ -56,5 +85,10 @@
 
 .todo-action-btn:hover {
   opacity: 0.7;
+}
+
+.todo-action-btn:focus {
+  outline: 2px solid rgba(102, 126, 234, 0.6);
+  outline-offset: 2px;
 }
 
