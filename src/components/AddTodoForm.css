@@ -1,20 +1,66 @@
-.add-todo-form {
-  display: flex;
-  gap: 10px;
+.add-todo-wrapper {
   margin-bottom: 20px;
 }
 
-.add-todo-input {
+.add-todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.input-wrapper {
   flex: 1;
-  padding: 12px;
+  position: relative;
+}
+
+.add-todo-input {
+  width: 100%;
+  padding: 12px 50px 12px 12px;
   font-size: 16px;
   border: 2px solid #ddd;
   border-radius: 5px;
   outline: none;
+  transition: all 0.3s ease;
 }
 
 .add-todo-input:focus {
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.add-todo-input.error {
+  border-color: #ff6b6b;
+  animation: shake 0.3s ease;
+}
+
+.add-todo-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.char-count {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #999;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.char-count.warning {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.error-message {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #fff5f5;
+  border-left: 3px solid #ff6b6b;
+  color: #ff6b6b;
+  font-size: 14px;
+  border-radius: 4px;
+  animation: slideDown 0.3s ease;
 }
 
 .add-todo-button {
@@ -26,9 +72,55 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
-.add-todo-button:hover {
+.add-todo-button:hover:not(:disabled) {
   background-color: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.add-todo-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.add-todo-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.add-todo-button:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .add-todo-form {
+    flex-direction: column;
+  }
+  
+  .add-todo-button {
+    width: 100%;
+  }
 }
 
