@@ -13,6 +13,9 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
     if (editText.trim()) {
       onUpdate(todo.id, editText.trim());
       setIsEditing(false);
+    } else {
+      // if empty, cancel the edit and restore previous text
+      handleCancel();
     }
   };
 
@@ -43,7 +46,11 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
           type="text"
           value={editText}
           onChange={(e) => setEditText(e.target.value)}
-          onBlur={handleSave}
+          onBlur={() => {
+            // on blur: if the input contains text, save; otherwise cancel
+            if (editText.trim()) handleSave();
+            else handleCancel();
+          }}
           onKeyDown={handleKeyPress}
           className="todo-edit-input"
           autoFocus
@@ -64,6 +71,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={handleEdit}
               className="todo-action-btn edit-btn"
               title="Edit todo"
+              aria-label={`Edit ${todo.text}`}
             >
               ✏️
             </button>
@@ -71,6 +79,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={() => onDelete(todo.id)}
               className="todo-action-btn delete-btn"
               title="Delete todo"
+              aria-label={`Delete ${todo.text}`}
             >
               🗑️
             </button>
