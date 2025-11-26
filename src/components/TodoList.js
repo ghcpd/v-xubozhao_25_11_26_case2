@@ -2,7 +2,7 @@ import React from 'react';
 import './TodoList.css';
 import TodoItem from './TodoItem';
 
-const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
+const TodoList = ({ todos, onToggle, onDelete, onUpdate, onPriorityChange }) => {
   if (todos.length === 0) {
     return (
       <div className="todo-list-empty">
@@ -20,6 +20,7 @@ const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
           onToggle={onToggle}
           onDelete={onDelete}
           onUpdate={onUpdate}
+          onPriorityChange={onPriorityChange}
         />
       ))}
     </div>
