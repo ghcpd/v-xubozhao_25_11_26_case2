@@ -1,17 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './TodoItem.css';
 
 const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(todo.text);
 
+  useEffect(() => {
+    // Keep editText in sync with prop changes when not editing
+    if (!isEditing) {
+      setEditText(todo.text);
+    }
+  }, [todo.text, isEditing]);
+
   const handleEdit = () => {
     setIsEditing(true);
   };
 
   const handleSave = () => {
-    if (editText.trim()) {
-      onUpdate(todo.id, editText.trim());
+    const trimmed = editText.trim();
+    if (trimmed) {
+      if (trimmed !== todo.text) {
+        onUpdate(todo.id, trimmed);
+      }
+      setIsEditing(false);
+    } else {
+      // If empty, cancel the edit and revert
+      setEditText(todo.text);
       setIsEditing(false);
     }
   };
@@ -36,8 +50,9 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
         checked={todo.completed}
         onChange={() => onToggle(todo.id)}
         className="todo-checkbox"
+        aria-label={`Toggle todo ${todo.text}`}
       />
-      
+
       {isEditing ? (
         <input
           type="text"
@@ -47,16 +62,24 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
           onKeyDown={handleKeyPress}
           className="todo-edit-input"
           autoFocus
+          aria-label="Edit todo"
         />
       ) : (
         <span
           className="todo-text"
           onDoubleClick={handleEdit}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleEdit();
+            }
+          }}
         >
           {todo.text}
         </span>
       )}
-      
+
       <div className="todo-actions">
         {!isEditing && (
           <>
@@ -64,6 +87,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={handleEdit}
               className="todo-action-btn edit-btn"
               title="Edit todo"
+              aria-label={`Edit ${todo.text}`}
             >
               ✏️
             </button>
@@ -71,6 +95,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={() => onDelete(todo.id)}
               className="todo-action-btn delete-btn"
               title="Delete todo"
+              aria-label={`Delete ${todo.text}`}
             >
               🗑️
             </button>

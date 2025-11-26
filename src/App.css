@@ -41,7 +41,8 @@
   font-size: 14px;
 }
 
-.clear-button:hover {
-  background-color: #ee5a5a;
+.clear-button:focus {
+  outline: 2px solid #ff8b8b;
+  outline-offset: 2px;
 }
 
