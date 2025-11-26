@@ -8,6 +8,7 @@ import StatsPanel from './components/StatsPanel';
 function App() {
   const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const savedTodos = localStorage.getItem('todos');
@@ -21,16 +22,23 @@ function App() {
   }, [todos]);
 
   const addTodo = (text) => {
-    if (text.trim()) {
-      const newTodo = {
-        id: Date.now(),
-        text: text.trim(),
-        completed: false,
-        createdAt: new Date().toISOString(),
-        priority: 'medium'
-      };
-      setTodos([...todos, newTodo]);
+    setError(null);
+    if (!text || !text.trim()) {
+      setError('Please enter a todo.');
+      return;
     }
+    if (text.trim().length > 255) {
+      setError('Todo text must be less than 255 characters.');
+      return;
+    }
+    const newTodo = {
+      id: Date.now(),
+      text: text.trim(),
+      completed: false,
+      createdAt: new Date().toISOString(),
+      priority: 'medium'
+    };
+    setTodos([...todos, newTodo]);
   };
 
   const toggleTodo = (id) => {
@@ -75,7 +83,7 @@ function App() {
       <div className="app-container">
         <StatsPanel stats={stats} />
         
-        <AddTodoForm onAdd={addTodo} />
+        <AddTodoForm onAdd={addTodo} error={error} />
         
         <FilterBar 
           currentFilter={filter} 
@@ -87,10 +95,16 @@ function App() {
           onToggle={toggleTodo}
           onDelete={deleteTodo}
           onUpdate={updateTodoText}
+          filter={filter}
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
+          <button 
+            onClick={clearCompleted} 
+            className="clear-button"
+            aria-label={`Clear ${stats.completed} completed todos`}
+            title={`Delete ${stats.completed} completed todos`}
+          >
             Clear Completed
           </button>
         )}
