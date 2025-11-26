@@ -26,3 +26,11 @@
   color: #667eea;
 }
 
+@media (max-width: 480px) {
+  .stats-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+

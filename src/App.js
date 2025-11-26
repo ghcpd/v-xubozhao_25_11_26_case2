@@ -90,7 +90,7 @@ function App() {
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
+          <button onClick={clearCompleted} className="clear-button" aria-label="Clear Completed">
             Clear Completed
           </button>
         )}

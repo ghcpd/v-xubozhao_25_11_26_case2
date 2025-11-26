@@ -32,3 +32,30 @@
   background-color: #5568d3;
 }
 
+.add-todo-button:disabled,
+.add-todo-button[aria-disabled="true"] {
+  background-color: #bfbfdc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 480px) {
+  .add-todo-form {
+    flex-direction: column;
+  }
+
+  .add-todo-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .add-todo-form {
+    flex-direction: column;
+  }
+
+  .add-todo-button {
+    width: 100%;
+  }
+}
+
