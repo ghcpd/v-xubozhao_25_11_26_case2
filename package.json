@@ -8,10 +8,20 @@
     "react-dom": "^18.2.0",
     "react-scripts": "5.0.1"
   },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.2",
+    "@testing-library/react": "^14.2.1",
+    "@testing-library/user-event": "^14.5.2",
+    "@playwright/test": "^1.41.1",
+    "start-server-and-test": "^2.0.0",
+    "cross-env": "^7.0.3"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:unit": "react-scripts test --watch=false --coverage",
+    "test:e2e": "start-server-and-test \"cross-env BROWSER=none npm start\" http://localhost:3000 \"playwright test\"",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

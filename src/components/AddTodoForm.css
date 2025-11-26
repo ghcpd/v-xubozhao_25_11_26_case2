@@ -2,18 +2,34 @@
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
 .add-todo-input {
-  flex: 1;
+  flex: 1 1 220px;
   padding: 12px;
   font-size: 16px;
   border: 2px solid #ddd;
   border-radius: 5px;
   outline: none;
+  transition: border-color 0.2s ease;
 }
 
 .add-todo-input:focus {
+  border-color: #667eea;
+}
+
+.add-todo-priority {
+  flex: 0 0 120px;
+  padding: 12px;
+  font-size: 15px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.add-todo-priority:focus {
   border-color: #667eea;
 }
 
@@ -26,9 +42,17 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.add-todo-button:hover {
+.add-todo-button:disabled {
+  background-color: #c7cff9;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.add-todo-button:hover:not(:disabled) {
   background-color: #5568d3;
+  transform: translateY(-1px);
 }
 
