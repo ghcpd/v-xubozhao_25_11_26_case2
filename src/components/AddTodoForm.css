@@ -32,3 +32,10 @@
   background-color: #5568d3;
 }
 
+.add-todo-button:disabled,
+.add-todo-button[aria-disabled="true"] {
+  background-color: #c7cbe7;
+  cursor: not-allowed;
+  color: #f7f7ff;
+}
+
