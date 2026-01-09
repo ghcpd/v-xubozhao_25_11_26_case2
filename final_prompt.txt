@@ -1,0 +1,24 @@
+1. Problem Statement:
+    - Improve and fix the UI of an existing web project. You will be given existing source code, and your task is to perform targeted UI feature improvements and bug fixes. All enhancements must be fully implemented, tested, and verified as working.
+2. Requirements:
+    - Analyze the provided codebase and identify UI issues, broken behaviors, layout defects, or missing interactions.
+    - Implement UI feature improvements and fix all detected bugs.
+    - Ensure all changes are consistent with modern, polished UI/UX practices.
+    - Maintain or refactor existing components as needed for clarity, correctness, and maintainability.
+    - Generate full test coverage (unit + simple E2E) for all fixes and new UI features.
+    - Run all tests and ensure they pass.
+    - Finally, run the project to verify the improved UI works correctly.
+    - If anything fails, fix it and re-run until everything passes.
+    - Do not assume success—treat it as a real execution environment.
+3. Deliverables:
+    - Updated project structure
+    - Updated and newly added source files
+    - Updated and newly added test files
+    - All relevant configuration changes
+    - Commands used for install, test, and run
+    - Logs from tests and dev server startup
+    - Summary of issues found, fixes applied, and UI improvements implemented
+4. Title:
+    - UI Feature Improvements & Bug Fix Execution for Existing Project
+5. Description:
+    - This task evaluates the model’s ability to analyze an existing UI codebase, identify and repair UI bugs, implement feature improvements, write and execute tests end-to-end, iteratively fix failures, and verify the project runs successfully—treating the entire workflow as a real development environment.

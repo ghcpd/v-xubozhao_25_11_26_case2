@@ -72,7 +72,7 @@ function App() {
         <p>Manage your tasks efficiently</p>
       </header>
       
-      <div className="app-container">
+      <main className="app-container">
         <StatsPanel stats={stats} />
         
         <AddTodoForm onAdd={addTodo} />
@@ -90,11 +90,15 @@ function App() {
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
-            Clear Completed
+          <button 
+            onClick={clearCompleted} 
+            className="clear-button"
+            aria-label={`Clear ${stats.completed} completed ${stats.completed === 1 ? 'todo' : 'todos'}`}
+          >
+            <span aria-hidden="true">🗑️</span> Clear Completed ({stats.completed})
           </button>
         )}
-      </div>
+      </main>
     </div>
   );
 }

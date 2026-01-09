@@ -5,14 +5,21 @@ import TodoItem from './TodoItem';
 const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
   if (todos.length === 0) {
     return (
-      <div className="todo-list-empty">
-        <p>No todos found. Add one to get started!</p>
+      <div className="todo-list-empty" role="status">
+        <div className="empty-icon" aria-hidden="true">📝</div>
+        <h3>No todos yet!</h3>
+        <p>Start by adding your first task above.</p>
+        <p className="empty-hint">Stay organized and productive 🚀</p>
       </div>
     );
   }
 
   return (
-    <div className="todo-list">
+    <div 
+      className="todo-list" 
+      role="list"
+      aria-label={`Todo list with ${todos.length} ${todos.length === 1 ? 'item' : 'items'}`}
+    >
       {todos.map(todo => (
         <TodoItem
           key={todo.id}
